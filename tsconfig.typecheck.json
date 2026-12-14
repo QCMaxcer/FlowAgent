@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@flowagent/core": ["./packages/core/src/index.ts"],
+      "@flowagent/orca-adapter": ["./packages/orca-adapter/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src/**/*.ts", "tests/**/*.ts"]
+}

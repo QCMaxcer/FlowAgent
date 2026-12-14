@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "roles": {
+    "reviewer": {
+      "name": "Reviewer",
+      "color": "#455ADD",
+      "binding": {
+        "type": "human"
+      }
+    },
+    "builder": {
+      "name": "Builder",
+      "color": "#16866F",
+      "binding": {
+        "type": "routing",
+        "text": "Route to a coding agent that can implement the scoped change and run the relevant checks."
+      }
+    },
+    "operator": {
+      "name": "Operator",
+      "color": "#BE6541",
+      "binding": {
+        "type": "human"
+      }
+    }
+  }
+}

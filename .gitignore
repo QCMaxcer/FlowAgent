@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+.flowagent/
+.DS_Store
+Thumbs.db
+.env*
+*.log

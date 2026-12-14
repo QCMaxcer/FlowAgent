@@ -1,0 +1,15 @@
+{
+  "name": "flowagent",
+  "version": "0.1.0",
+  "description": "Command-line interface and local Studio server for FlowAgent.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/QCMaxcer/FlowAgent.git", "directory": "packages/cli" },
+  "homepage": "https://github.com/QCMaxcer/FlowAgent",
+  "bugs": { "url": "https://github.com/QCMaxcer/FlowAgent/issues" },
+  "keywords": ["workflow", "cli", "coding-agents", "local-first"],
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "flowagent": "./dist/main.js", "fa": "./dist/main.js" },
+  "files": ["dist"],
+  "dependencies": { "@flowagent/core": "workspace:*", "@flowagent/orca-adapter": "workspace:*" }
+}

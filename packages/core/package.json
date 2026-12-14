@@ -1,0 +1,14 @@
+{
+  "name": "@flowagent/core",
+  "version": "0.1.0",
+  "description": "Workflow validation, run transitions, and local storage for FlowAgent.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/QCMaxcer/FlowAgent.git", "directory": "packages/core" },
+  "homepage": "https://github.com/QCMaxcer/FlowAgent",
+  "bugs": { "url": "https://github.com/QCMaxcer/FlowAgent/issues" },
+  "keywords": ["workflow", "validation", "state-machine", "local-storage"],
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"]
+}

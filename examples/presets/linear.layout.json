@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "positions": {
+    "intake": { "x": 0, "y": 0 },
+    "prepare": { "x": 0, "y": 180 },
+    "deliver": { "x": 0, "y": 360 },
+    "finish": { "x": 0, "y": 540 }
+  }
+}

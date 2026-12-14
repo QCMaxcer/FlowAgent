@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "linear",
+  "name": "Linear workflow",
+  "description": "A straight-through request cycle.",
+  "pages": [
+    {
+      "id": "main",
+      "name": "Main"
+    }
+  ],
+  "entries": [
+    "intake"
+  ],
+  "nodes": {
+    "intake": {
+      "title": "Intake",
+      "page": "main",
+      "roles": [],
+      "owner": false,
+      "description": "Read the request and repository instructions. Record the requested result and a concrete acceptance check. Use `accept` once the scope is clear.",
+      "kind": "normal",
+      "exits": [
+        {
+          "name": "accept",
+          "to": "prepare"
+        }
+      ]
+    },
+    "prepare": {
+      "title": "Preparation",
+      "page": "main",
+      "roles": [],
+      "owner": false,
+      "description": "Inspect the affected files without changing unrelated code. Identify the smallest useful change and the command or check that will verify it. Use `ready` when you have both.",
+      "kind": "normal",
+      "exits": [
+        {
+          "name": "ready",
+          "to": "deliver"
+        }
+      ]
+    },
+    "deliver": {
+      "title": "Delivery",
+      "page": "main",
+      "roles": [],
+      "owner": false,
+      "description": "Make the scoped change, run the planned check, and record the actual result, including failures. Use `delivered` once you can point to the result and its verification.",
+      "kind": "normal",
+      "exits": [
+        {
+          "name": "delivered",
+          "to": "finish"
+        }
+      ]
+    },
+    "finish": {
+      "title": "Finished",
+      "page": "main",
+      "roles": [],
+      "owner": false,
+      "description": "Hand off the changed files or artifact location, the check you ran, and anything still unverified.",
+      "kind": "end",
+      "exits": []
+    }
+  }
+}

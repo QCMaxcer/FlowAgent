@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "positions": {
+    "implement": { "x": 0, "y": 0 },
+    "self-test": { "x": 0, "y": 190 },
+    "finish": { "x": 0, "y": 380 }
+  }
+}

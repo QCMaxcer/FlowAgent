@@ -1,0 +1,32 @@
+{
+  "name": "@flowagent/studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local visual workflow editor and run dashboard for FlowAgent.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/QCMaxcer/FlowAgent.git", "directory": "packages/studio" },
+  "homepage": "https://github.com/QCMaxcer/FlowAgent",
+  "bugs": { "url": "https://github.com/QCMaxcer/FlowAgent/issues" },
+  "keywords": ["workflow", "editor", "dashboard", "react"],
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "files": ["dist"],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@dagrejs/dagre": "1.1.5",
+    "@flowagent/core": "workspace:*",
+    "@types/jsdom": "21.1.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "@xyflow/react": "13.1.0",
+    "jsdom": "26.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "6.4.6"
+  }
+}

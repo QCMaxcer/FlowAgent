@@ -1,0 +1,978 @@
+{
+  "brand": {
+    "en": "FlowAgent Studio",
+    "zh-CN": "FlowAgent Studio"
+  },
+  "orcaOn": {
+    "en": "Orca connected",
+    "zh-CN": "Orca 已连接"
+  },
+  "orcaOff": {
+    "en": "Orca unavailable",
+    "zh-CN": "Orca 不可用"
+  },
+  "navOverview": {
+    "en": "Overview",
+    "zh-CN": "总览"
+  },
+  "navPresets": {
+    "en": "Presets",
+    "zh-CN": "预设"
+  },
+  "navRoles": {
+    "en": "Roles",
+    "zh-CN": "岗位"
+  },
+  "navAll": {
+    "en": "All ({n})",
+    "zh-CN": "全部（{n}）"
+  },
+  "navLess": {
+    "en": "Show less",
+    "zh-CN": "收起"
+  },
+  "navExpand": {
+    "en": "Expand",
+    "zh-CN": "展开"
+  },
+  "navCollapse": {
+    "en": "Collapse",
+    "zh-CN": "折叠"
+  },
+  "roleBusy": {
+    "en": "In {n}",
+    "zh-CN": "参与 {n}"
+  },
+  "idle": {
+    "en": "Idle",
+    "zh-CN": "待命"
+  },
+  "fActive": {
+    "en": "Active",
+    "zh-CN": "进行中"
+  },
+  "fArchived": {
+    "en": "Archived",
+    "zh-CN": "已归档"
+  },
+  "colRun": {
+    "en": "Run",
+    "zh-CN": "事项"
+  },
+  "colPreset": {
+    "en": "Preset",
+    "zh-CN": "预设"
+  },
+  "colNode": {
+    "en": "Current node",
+    "zh-CN": "当前节点"
+  },
+  "colRoles": {
+    "en": "Roles",
+    "zh-CN": "参与"
+  },
+  "colOrca": {
+    "en": "Orca item",
+    "zh-CN": "Orca 事项"
+  },
+  "colStay": {
+    "en": "Stay",
+    "zh-CN": "停留"
+  },
+  "colStatus": {
+    "en": "Status",
+    "zh-CN": "状态"
+  },
+  "emptyActive": {
+    "en": "No active runs",
+    "zh-CN": "还没有进行中的事项"
+  },
+  "emptyArchived": {
+    "en": "No archived runs",
+    "zh-CN": "还没有已归档的事项"
+  },
+  "sIn": {
+    "en": "In progress",
+    "zh-CN": "进行中"
+  },
+  "sNeeds": {
+    "en": "Needs you",
+    "zh-CN": "等你处理"
+  },
+  "sWait": {
+    "en": "Waiting",
+    "zh-CN": "等待中"
+  },
+  "sDone": {
+    "en": "Done",
+    "zh-CN": "已完成"
+  },
+  "sCancel": {
+    "en": "Canceled",
+    "zh-CN": "已取消"
+  },
+  "tabNode": {
+    "en": "Node",
+    "zh-CN": "节点"
+  },
+  "tabTrail": {
+    "en": "Trail",
+    "zh-CN": "轨迹"
+  },
+  "tabFlow": {
+    "en": "Flow",
+    "zh-CN": "流程"
+  },
+  "kPage": {
+    "en": "Page",
+    "zh-CN": "页"
+  },
+  "kRoles": {
+    "en": "Roles",
+    "zh-CN": "岗位"
+  },
+  "kOwner": {
+    "en": "Owner",
+    "zh-CN": "主人"
+  },
+  "kVisits": {
+    "en": "Visits",
+    "zh-CN": "到达"
+  },
+  "ownerYes": {
+    "en": "Involved",
+    "zh-CN": "参与"
+  },
+  "ownerNo": {
+    "en": "Not involved",
+    "zh-CN": "不参与"
+  },
+  "ownerTag": {
+    "en": "Owner",
+    "zh-CN": "主人"
+  },
+  "times": {
+    "en": "{n}×",
+    "zh-CN": "{n} 次"
+  },
+  "secDesc": {
+    "en": "Description",
+    "zh-CN": "描述"
+  },
+  "secExits": {
+    "en": "Exits",
+    "zh-CN": "出口"
+  },
+  "noExits": {
+    "en": "End node",
+    "zh-CN": "结束节点"
+  },
+  "current": {
+    "en": "Current",
+    "zh-CN": "当前位置"
+  },
+  "kJump": {
+    "en": "Jump",
+    "zh-CN": "跳步"
+  },
+  "kInit": {
+    "en": "Start",
+    "zh-CN": "开始"
+  },
+  "kUndo": {
+    "en": "Undo",
+    "zh-CN": "撤销"
+  },
+  "kEdit": {
+    "en": "Flow edited",
+    "zh-CN": "改流程"
+  },
+  "kClose": {
+    "en": "Close",
+    "zh-CN": "结束"
+  },
+  "movedTo": {
+    "en": "Moved to {t}",
+    "zh-CN": "当前位置移到 {t}"
+  },
+  "usedBy": {
+    "en": "Used by {n} active runs",
+    "zh-CN": "{n} 个进行中事项使用"
+  },
+  "colRole": {
+    "en": "Role",
+    "zh-CN": "岗位"
+  },
+  "colBind": {
+    "en": "Binding",
+    "zh-CN": "绑定"
+  },
+  "colBindOk": {
+    "en": "Orca check",
+    "zh-CN": "Orca 核对"
+  },
+  "colActiveIn": {
+    "en": "Active in",
+    "zh-CN": "参与中"
+  },
+  "bOrca": {
+    "en": "Orca bot",
+    "zh-CN": "Orca bot"
+  },
+  "bRouting": {
+    "en": "Routing",
+    "zh-CN": "路由"
+  },
+  "bHuman": {
+    "en": "Human",
+    "zh-CN": "人"
+  },
+  "bNone": {
+    "en": "Unbound",
+    "zh-CN": "未绑定"
+  },
+  "chkOk": {
+    "en": "Found",
+    "zh-CN": "存在"
+  },
+  "chkMissing": {
+    "en": "Not found",
+    "zh-CN": "未找到"
+  },
+  "legend": {
+    "en": "Legend",
+    "zh-CN": "图例"
+  },
+  "lgCurrent": {
+    "en": "Current",
+    "zh-CN": "当前位置"
+  },
+  "lgVisited": {
+    "en": "Visited",
+    "zh-CN": "走过"
+  },
+  "lgJump": {
+    "en": "Jump",
+    "zh-CN": "跳步"
+  },
+  "lgEnd": {
+    "en": "End node",
+    "zh-CN": "结束节点"
+  },
+  "lgPortal": {
+    "en": "Cross-page exit",
+    "zh-CN": "跨页出口"
+  },
+  "fit": {
+    "en": "Fit",
+    "zh-CN": "适配"
+  },
+  "showPanel": {
+    "en": "Details",
+    "zh-CN": "详情"
+  },
+  "ago_m": {
+    "en": "{n} min",
+    "zh-CN": "{n} 分钟"
+  },
+  "ago_h": {
+    "en": "{n} h",
+    "zh-CN": "{n} 小时"
+  },
+  "ago_d": {
+    "en": "{n} d",
+    "zh-CN": "{n} 天"
+  },
+  "dup": {
+    "en": "Duplicate",
+    "zh-CN": "复制"
+  },
+  "locked": {
+    "en": "Locked",
+    "zh-CN": "已锁定"
+  },
+  "unlocked": {
+    "en": "Unlocked",
+    "zh-CN": "已解锁"
+  },
+  "unlockTip": {
+    "en": "Click to unlock editing",
+    "zh-CN": "点击解锁编辑"
+  },
+  "lockTip": {
+    "en": "Click to lock canvas",
+    "zh-CN": "点击锁定画布"
+  },
+  "save": {
+    "en": "Save",
+    "zh-CN": "保存"
+  },
+  "saved": {
+    "en": "Saved",
+    "zh-CN": "已保存"
+  },
+  "chkPass": {
+    "en": "Check passed",
+    "zh-CN": "检查通过"
+  },
+  "chkNone": {
+    "en": "Not checked",
+    "zh-CN": "未检查"
+  },
+  "chkErr": {
+    "en": "{n} errors",
+    "zh-CN": "{n} 个错误"
+  },
+  "chkWarn": {
+    "en": "{n} warnings",
+    "zh-CN": "{n} 个警告"
+  },
+  "chkBlocked": {
+    "en": "Fix the errors to save",
+    "zh-CN": "有错误时不能保存"
+  },
+  "addNode": {
+    "en": "Node",
+    "zh-CN": "节点"
+  },
+  "addPage": {
+    "en": "New page",
+    "zh-CN": "新页"
+  },
+  "newNode": {
+    "en": "New node",
+    "zh-CN": "新节点"
+  },
+  "fId": {
+    "en": "ID",
+    "zh-CN": "ID"
+  },
+  "fTitle": {
+    "en": "Title",
+    "zh-CN": "标题"
+  },
+  "fPage": {
+    "en": "Page",
+    "zh-CN": "页"
+  },
+  "fRoles": {
+    "en": "Roles",
+    "zh-CN": "岗位"
+  },
+  "fOwner": {
+    "en": "Owner involved",
+    "zh-CN": "主人参与"
+  },
+  "fEnd": {
+    "en": "End node",
+    "zh-CN": "结束节点"
+  },
+  "fEndHint": {
+    "en": "Remove exits first",
+    "zh-CN": "先删除出口"
+  },
+  "fDesc": {
+    "en": "Description",
+    "zh-CN": "描述"
+  },
+  "fExits": {
+    "en": "Exits",
+    "zh-CN": "出口"
+  },
+  "phExit": {
+    "en": "Exit name",
+    "zh-CN": "出口名"
+  },
+  "phTarget": {
+    "en": "Pick target",
+    "zh-CN": "选目标节点"
+  },
+  "addExit": {
+    "en": "Add exit",
+    "zh-CN": "添加出口"
+  },
+  "delNode": {
+    "en": "Delete node",
+    "zh-CN": "删除节点"
+  },
+  "fName": {
+    "en": "Name",
+    "zh-CN": "名称"
+  },
+  "fEntries": {
+    "en": "Entries",
+    "zh-CN": "入口"
+  },
+  "addEntry": {
+    "en": "Add entry…",
+    "zh-CN": "添加入口…"
+  },
+  "fPages": {
+    "en": "Pages",
+    "zh-CN": "页"
+  },
+  "nodesN": {
+    "en": "{n} nodes",
+    "zh-CN": "{n} 个节点"
+  },
+  "idTaken": {
+    "en": "ID already exists",
+    "zh-CN": "ID 已存在"
+  },
+  "idFormat": {
+    "en": "Letters, digits, - and _ only",
+    "zh-CN": "只能用字母、数字、- 和 _"
+  },
+  "idFormatLower": {
+    "en": "Lowercase letters, digits, - and _ only",
+    "zh-CN": "只能用小写字母、数字、- 和 _"
+  },
+  "required": {
+    "en": "Required",
+    "zh-CN": "必填"
+  },
+  "chkNoEntry": {
+    "en": "No entry node",
+    "zh-CN": "没有入口节点"
+  },
+  "chkBadEntry": {
+    "en": "Entry {id} does not exist",
+    "zh-CN": "入口 {id} 不存在"
+  },
+  "chkNoTarget": {
+    "en": "Exit \"{exit}\" of {node} has no target",
+    "zh-CN": "{node} 的出口「{exit}」没选目标"
+  },
+  "chkBadTarget": {
+    "en": "Exit \"{exit}\" of {node} points to missing {to}",
+    "zh-CN": "{node} 的出口「{exit}」指向不存在的 {to}"
+  },
+  "chkDupExit": {
+    "en": "{node} has duplicate exit \"{exit}\"",
+    "zh-CN": "{node} 有重名出口「{exit}」"
+  },
+  "chkDupTarget": {
+    "en": "{node} has several exits to {to}",
+    "zh-CN": "{node} 有多个出口指向 {to}"
+  },
+  "chkEmptyExit": {
+    "en": "{node} has an unnamed exit",
+    "zh-CN": "{node} 有出口没填名字"
+  },
+  "chkNoExit": {
+    "en": "{node} has no exits and is not an end node",
+    "zh-CN": "{node} 没有出口，也不是结束节点"
+  },
+  "chkUnreach": {
+    "en": "{node} is unreachable",
+    "zh-CN": "{node} 从入口走不到"
+  },
+  "chkRoleMissing": {
+    "en": "{node} uses missing role {id}",
+    "zh-CN": "{node} 用了不存在的岗位 {id}"
+  },
+  "chkRoleUnbound": {
+    "en": "Role {name} is unbound",
+    "zh-CN": "岗位 {name} 未绑定"
+  },
+  "unsavedT": {
+    "en": "Unsaved changes",
+    "zh-CN": "有未保存的修改"
+  },
+  "dontSave": {
+    "en": "Don't save",
+    "zh-CN": "不保存"
+  },
+  "saveAndLock": {
+    "en": "Save and lock",
+    "zh-CN": "保存并锁定"
+  },
+  "saveAndLeave": {
+    "en": "Save and leave",
+    "zh-CN": "保存并离开"
+  },
+  "conflictPreset": {
+    "en": "This preset was changed elsewhere. Your save did not go through.",
+    "zh-CN": "预设已被其他操作修改，这次保存没有生效"
+  },
+  "saveAsNew": {
+    "en": "Save as new preset",
+    "zh-CN": "另存为新预设"
+  },
+  "conflictRun": {
+    "en": "This run was changed elsewhere. Nothing was saved.",
+    "zh-CN": "这个事项已被其他操作修改，这次没有生效"
+  },
+  "conflictRoles": {
+    "en": "Roles were changed elsewhere. Your save did not go through.",
+    "zh-CN": "岗位库已被其他操作修改，这次保存没有生效"
+  },
+  "conflictConds": {
+    "en": "Conditions were changed elsewhere. Your save did not go through.",
+    "zh-CN": "条件库已被其他操作修改，这次保存没有生效"
+  },
+  "reload": {
+    "en": "Reload",
+    "zh-CN": "重新载入"
+  },
+  "reloaded": {
+    "en": "Changed elsewhere. Refreshed.",
+    "zh-CN": "已被其他操作修改，已刷新到最新"
+  },
+  "moveT": {
+    "en": "Current node was deleted",
+    "zh-CN": "当前节点已被删除"
+  },
+  "moveBody": {
+    "en": "Pick where this run continues",
+    "zh-CN": "选这个事项接下来所在的节点"
+  },
+  "moveConfirm": {
+    "en": "Save and move",
+    "zh-CN": "保存并移到这里"
+  },
+  "jumpHere": {
+    "en": "Jump here",
+    "zh-CN": "跳到这里"
+  },
+  "jumpT": {
+    "en": "Jump",
+    "zh-CN": "跳步"
+  },
+  "jumpDone": {
+    "en": "Moved to {t}",
+    "zh-CN": "已跳到 {t}"
+  },
+  "undo": {
+    "en": "Undo last step",
+    "zh-CN": "撤销上一步"
+  },
+  "undoT": {
+    "en": "Undo this step?",
+    "zh-CN": "撤销这一步？"
+  },
+  "undoDone": {
+    "en": "Undone",
+    "zh-CN": "已撤销"
+  },
+  "cancel": {
+    "en": "Cancel",
+    "zh-CN": "取消"
+  },
+  "create": {
+    "en": "Create",
+    "zh-CN": "创建"
+  },
+  "del": {
+    "en": "Delete",
+    "zh-CN": "删除"
+  },
+  "newPreset": {
+    "en": "New preset",
+    "zh-CN": "新建预设"
+  },
+  "dupPreset": {
+    "en": "Duplicate preset",
+    "zh-CN": "复制预设"
+  },
+  "modeBlank": {
+    "en": "Blank",
+    "zh-CN": "空白"
+  },
+  "modeCopy": {
+    "en": "Copy existing",
+    "zh-CN": "复制现有"
+  },
+  "fSource": {
+    "en": "Copy from",
+    "zh-CN": "复制自"
+  },
+  "startNode": {
+    "en": "Start",
+    "zh-CN": "开始"
+  },
+  "endNode": {
+    "en": "End",
+    "zh-CN": "结束"
+  },
+  "mainPage": {
+    "en": "Main",
+    "zh-CN": "主页"
+  },
+  "newRole": {
+    "en": "New role",
+    "zh-CN": "新增岗位"
+  },
+  "fColor": {
+    "en": "Color",
+    "zh-CN": "颜色"
+  },
+  "fBind": {
+    "en": "Binding",
+    "zh-CN": "绑定"
+  },
+  "fRouting": {
+    "en": "Routing",
+    "zh-CN": "路由说明"
+  },
+  "fBot": {
+    "en": "Orca bot",
+    "zh-CN": "Orca bot"
+  },
+  "phBot": {
+    "en": "Pick a bot",
+    "zh-CN": "选 bot"
+  },
+  "botManual": {
+    "en": "Orca unavailable. Type the bot name.",
+    "zh-CN": "Orca 不可用，手动填写 bot 名称"
+  },
+  "delRole": {
+    "en": "Delete role",
+    "zh-CN": "删除岗位"
+  },
+  "delRoleT": {
+    "en": "Delete role \"{name}\"?",
+    "zh-CN": "删除岗位「{name}」？"
+  },
+  "delRoleBody": {
+    "en": "{p} presets and {r} runs still use it. Those nodes will show a missing role.",
+    "zh-CN": "{p} 个预设、{r} 个事项还在用它，删除后这些节点会显示「岗位不存在」"
+  },
+  "unknownRole": {
+    "en": "Missing role",
+    "zh-CN": "岗位不存在"
+  },
+  "navConds": {
+    "en": "Conditions",
+    "zh-CN": "条件"
+  },
+  "newCond": {
+    "en": "New condition",
+    "zh-CN": "新增条件"
+  },
+  "condDefault": {
+    "en": "New condition",
+    "zh-CN": "新条件"
+  },
+  "colCond": {
+    "en": "Condition",
+    "zh-CN": "条件"
+  },
+  "colType": {
+    "en": "Type",
+    "zh-CN": "类型"
+  },
+  "colValue": {
+    "en": "Value",
+    "zh-CN": "当前值"
+  },
+  "colUsed": {
+    "en": "Used by",
+    "zh-CN": "使用中"
+  },
+  "tBool": {
+    "en": "Yes/No",
+    "zh-CN": "是/否"
+  },
+  "vYes": {
+    "en": "Yes",
+    "zh-CN": "是"
+  },
+  "vNo": {
+    "en": "No",
+    "zh-CN": "否"
+  },
+  "usedN": {
+    "en": "{p} presets · {r} runs",
+    "zh-CN": "{p} 个预设 · {r} 个事项"
+  },
+  "emptyConds": {
+    "en": "No conditions yet",
+    "zh-CN": "还没有条件"
+  },
+  "secRules": {
+    "en": "Condition rules",
+    "zh-CN": "条件规则"
+  },
+  "ruleWhen": {
+    "en": "When \"{c}\" is Yes",
+    "zh-CN": "当「{c}」为是时"
+  },
+  "rulePrio": {
+    "en": "Priority: condition rules > preset rules > node description",
+    "zh-CN": "优先级：条件规则 > 预设规矩 > 节点描述"
+  },
+  "ruleLive": {
+    "en": "Active",
+    "zh-CN": "生效中"
+  },
+  "addRule": {
+    "en": "Add condition…",
+    "zh-CN": "添加条件…"
+  },
+  "phRule": {
+    "en": "What to do when it is Yes",
+    "zh-CN": "条件为是时怎么做"
+  },
+  "condMissing": {
+    "en": "Missing condition",
+    "zh-CN": "条件不存在"
+  },
+  "chkCondMissing": {
+    "en": "{node} has a rule for a missing condition",
+    "zh-CN": "{node} 的条件规则用了不存在的条件"
+  },
+  "delCondT": {
+    "en": "Delete condition \"{name}\"?",
+    "zh-CN": "删除条件「{name}」？"
+  },
+  "delCondBody": {
+    "en": "{p} presets and {r} runs have rules for it. Those rules will show a missing condition.",
+    "zh-CN": "{p} 个预设、{r} 个事项的条件规则用到它，删除后这些规则会显示「条件不存在」"
+  },
+  "phReason": {
+    "en": "Reason (required), Enter to jump",
+    "zh-CN": "原因（必填），回车跳步"
+  },
+  "actorOwner": {
+    "en": "Owner",
+    "zh-CN": "主人"
+  },
+  "goExit": {
+    "en": "Take this exit",
+    "zh-CN": "走这个出口"
+  },
+  "goCurrent": {
+    "en": "Go to current step",
+    "zh-CN": "回到当前步骤"
+  },
+  "nextDone": {
+    "en": "Moved to {t}",
+    "zh-CN": "已走到 {t}"
+  },
+  "byCond": {
+    "en": "By condition \"{c}\"",
+    "zh-CN": "按条件「{c}」"
+  },
+  "undoEdit": {
+    "en": "Undo",
+    "zh-CN": "撤销"
+  },
+  "redoEdit": {
+    "en": "Redo",
+    "zh-CN": "重做"
+  },
+  "autoLayout": {
+    "en": "Auto layout",
+    "zh-CN": "自动排版"
+  },
+  "longTags": {
+    "en": "Long-edge tags",
+    "zh-CN": "长线标签"
+  },
+  "readErr": {
+    "en": "Failed to read",
+    "zh-CN": "读取失败"
+  },
+  "sPlanned": {
+    "en": "Planned",
+    "zh-CN": "计划中"
+  },
+  "archive": {
+    "en": "Archive",
+    "zh-CN": "归档"
+  },
+  "unarchive": {
+    "en": "Restore",
+    "zh-CN": "恢复"
+  },
+  "archivedTag": {
+    "en": "Archived",
+    "zh-CN": "已归档"
+  },
+  "delRun": {
+    "en": "Delete",
+    "zh-CN": "删除"
+  },
+  "delRunT": {
+    "en": "Delete run \"{title}\"?",
+    "zh-CN": "删除事项「{title}」？"
+  },
+  "delRunBody": {
+    "en": "All records of this run will be deleted for good. The linked Orca item is not affected.",
+    "zh-CN": "会彻底删除这个事项的全部记录，不能恢复；关联的 Orca 事项不受影响。"
+  },
+  "archivedDone": {
+    "en": "Archived",
+    "zh-CN": "已归档"
+  },
+  "restoredDone": {
+    "en": "Restored",
+    "zh-CN": "已恢复"
+  },
+  "deletedDone": {
+    "en": "Deleted",
+    "zh-CN": "已删除"
+  },
+  "more": {
+    "en": "More",
+    "zh-CN": "更多"
+  },
+  "rename": {
+    "en": "Rename",
+    "zh-CN": "重命名"
+  },
+  "renamed": {
+    "en": "Renamed",
+    "zh-CN": "已重命名"
+  },
+  "copyId": {
+    "en": "Copy run ID",
+    "zh-CN": "复制事项 ID"
+  },
+  "copied": {
+    "en": "Copied",
+    "zh-CN": "已复制"
+  },
+  "saveAsPreset": {
+    "en": "Save as preset",
+    "zh-CN": "另存为预设"
+  },
+  "savedAsPreset": {
+    "en": "Saved as preset",
+    "zh-CN": "已另存为预设"
+  },
+  "finishRun": {
+    "en": "Finish run",
+    "zh-CN": "完成事项"
+  },
+  "finishRunT": {
+    "en": "Finish this run?",
+    "zh-CN": "完成这个事项？"
+  },
+  "finishRunBody": {
+    "en": "It will be archived and can't move forward.",
+    "zh-CN": "完成后会自动归档，不能再推进。"
+  },
+  "finish": {
+    "en": "Finish",
+    "zh-CN": "完成"
+  },
+  "finishedDone": {
+    "en": "Finished",
+    "zh-CN": "已完成"
+  },
+  "cancelRun": {
+    "en": "Cancel run",
+    "zh-CN": "作废事项"
+  },
+  "cancelReason": {
+    "en": "Reason",
+    "zh-CN": "作废原因"
+  },
+  "cancelledDone": {
+    "en": "Cancelled",
+    "zh-CN": "已作废"
+  },
+  "stActive": {
+    "en": "Active",
+    "zh-CN": "进行中"
+  },
+  "stDone": {
+    "en": "Done",
+    "zh-CN": "已完成"
+  },
+  "stCancelled": {
+    "en": "Cancelled",
+    "zh-CN": "已作废"
+  },
+  "copyPresetId": {
+    "en": "Copy preset ID",
+    "zh-CN": "复制预设 ID"
+  },
+  "presetCopySuffix": {
+    "en": "copy",
+    "zh-CN": "副本"
+  },
+  "delPreset": {
+    "en": "Delete preset",
+    "zh-CN": "删除预设"
+  },
+  "delPresetT": {
+    "en": "Delete preset?",
+    "zh-CN": "删除预设？"
+  },
+  "delPresetBody": {
+    "en": "Delete preset \"{name}\"? Runs already created from it are not affected.",
+    "zh-CN": "删除预设「{name}」？用它建好的事项不受影响。"
+  },
+  "rulesBtn": {
+    "en": "Rules",
+    "zh-CN": "规矩"
+  },
+  "rulesVer": {
+    "en": "v{n}",
+    "zh-CN": "第 {n} 版"
+  },
+  "rulesTitle": {
+    "en": "Preset rules",
+    "zh-CN": "预设规矩"
+  },
+  "rulesVerLong": {
+    "en": "Version {n}",
+    "zh-CN": "第 {n} 版"
+  },
+  "rulesCount": {
+    "en": "{n} / 2000 chars",
+    "zh-CN": "{n} / 2000 字"
+  },
+  "rulesSaved": {
+    "en": "Rules saved (version {n})",
+    "zh-CN": "规矩已保存（第 {n} 版）"
+  },
+  "rulesConflict": {
+    "en": "Could not save rules: they were changed elsewhere. Latest version loaded; your edits are still in the box",
+    "zh-CN": "规矩保存失败：别处刚改过，已载入最新版，你的改动还在框里"
+  },
+  "rulesConflictRetry": {
+    "en": "Could not save rules: they were changed elsewhere and the latest version could not be loaded. Your edits are still in the box; try saving again later",
+    "zh-CN": "规矩保存失败：别处刚改过，最新版读取失败，你的改动还在框里，请稍后再保存"
+  },
+  "rulesTooLong": {
+    "en": "Could not save rules: over 2000 characters",
+    "zh-CN": "规矩保存失败：超过 2000 字"
+  },
+  "themeSwitch": {
+    "en": "Theme",
+    "zh-CN": "主题切换"
+  },
+  "themeLight": {
+    "en": "Light mode",
+    "zh-CN": "浅色模式"
+  },
+  "themeDark": {
+    "en": "Dark mode",
+    "zh-CN": "深色模式"
+  },
+  "importExamples": {
+    "en": "Import starter presets",
+    "zh-CN": "导入示例预设"
+  },
+  "importExamplesShort": {
+    "en": "Import examples",
+    "zh-CN": "导入示例"
+  },
+  "importExamplesDone": {
+    "en": "Imported {presets} presets, {roles} roles.",
+    "zh-CN": "已导入 {presets} 个预设、{roles} 个岗位。"
+  },
+  "importExamplesAllSkipped": {
+    "en": "Starter presets are already present.",
+    "zh-CN": "示例预设已存在，无需重复导入。"
+  },
+  "delRunBodyPlain": {
+    "en": "This permanently deletes the FlowAgent run and its history.",
+    "zh-CN": "将永久删除该 FlowAgent 事项及其历史记录。"
+  }
+}

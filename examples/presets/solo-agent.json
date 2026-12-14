@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "solo-agent",
+  "name": "Solo agent workflow",
+  "description": "One role implements, self-tests, and retries on failure.",
+  "pages": [
+    {
+      "id": "main",
+      "name": "Main"
+    }
+  ],
+  "entries": [
+    "implement"
+  ],
+  "nodes": {
+    "implement": {
+      "title": "Implement",
+      "page": "main",
+      "roles": [
+        "builder"
+      ],
+      "owner": false,
+      "description": "Read the repository instructions and inspect the affected code. Make the smallest change that meets the request; if returning from self-test, address the recorded failure. Use `implemented` when it is ready to check.",
+      "kind": "normal",
+      "exits": [
+        {
+          "name": "implemented",
+          "to": "self-test"
+        }
+      ]
+    },
+    "self-test": {
+      "title": "Self-test",
+      "page": "main",
+      "roles": [
+        "builder"
+      ],
+      "owner": false,
+      "description": "Run a focused check that exercises the changed behavior and any required repository checks. Record commands and results. Use `fail` with the failing case to return to implementation, or `pass` once the acceptance checks pass.",
+      "kind": "normal",
+      "exits": [
+        {
+          "name": "fail",
+          "to": "implement"
+        },
+        {
+          "name": "pass",
+          "to": "finish"
+        }
+      ]
+    },
+    "finish": {
+      "title": "Finished",
+      "page": "main",
+      "roles": [
+        "builder"
+      ],
+      "owner": false,
+      "description": "Summarize the change, the files touched, the verification evidence, and any limits of local testing.",
+      "kind": "end",
+      "exits": []
+    }
+  }
+}

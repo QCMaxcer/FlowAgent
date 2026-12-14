@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "team-review",
+  "name": "Team review workflow",
+  "description": "Separate delivery and review pages with a revision loop.",
+  "pages": [
+    {
+      "id": "main",
+      "name": "Delivery"
+    },
+    {
+      "id": "quality",
+      "name": "Quality"
+    }
+  ],
+  "entries": [
+    "intake"
+  ],
+  "nodes": {
+    "intake": {
+      "title": "Scope request",
+      "page": "main",
+      "roles": [
+        "operator"
+      ],
+      "owner": true,
+      "description": "Confirm the intended behavior, allowed scope, and acceptance checks with the requester. Record any action that needs separate approval. Use `scope` when the builder has enough information to start.",
+      "kind": "normal",
+      "exits": [
+        {
+          "name": "scope",
+          "to": "build"
+        }
+      ]
+    },
+    "build": {
+      "title": "Build change",
+      "page": "main",
+      "roles": [
+        "builder"
+      ],
+      "owner": false,
+      "description": "Implement the scoped change and run the acceptance checks. If the reviewer requested revisions, address each finding and rerun the affected checks. Use `submit` with the diff location and actual test results.",
+      "kind": "normal",
+      "exits": [
+        {
+          "name": "submit",
+          "to": "review"
+        }
+      ]
+    },
+    "review": {
+      "title": "Review",
+      "page": "quality",
+      "roles": [
+        "reviewer"
+      ],
+      "owner": false,
+      "description": "Independently compare the diff and evidence with the acceptance criteria. Use `revise` for a reproducible issue, with its location, trigger, and impact. Use `approve` only when no blocking issue remains.",
+      "kind": "normal",
+      "exits": [
+        {
+          "name": "revise",
+          "to": "build"
+        },
+        {
+          "name": "approve",
+          "to": "finish"
+        }
+      ]
+    },
+    "finish": {
+      "title": "Approved",
+      "page": "quality",
+      "roles": [
+        "operator"
+      ],
+      "owner": true,
+      "description": "Hand off the reviewed revision, verification results, and any outstanding risks to the requester. Keep merge and deployment separate from review approval.",
+      "kind": "end",
+      "exits": []
+    }
+  }
+}

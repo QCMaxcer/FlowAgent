@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "positions": {
+    "intake": { "x": 0, "y": 0 },
+    "build": { "x": 0, "y": 180 },
+    "review": { "x": 0, "y": 0 },
+    "finish": { "x": 0, "y": 180 }
+  }
+}
