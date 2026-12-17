@@ -1,4 +1,4 @@
-import { bindingLabel, bindingValue, PlusIcon, RoleChips, useUi } from './common.js';
+import { bindingLabel, bindingValue, PlusIcon, RoleChips, RoutingView, useUi } from './common.js';
 import { RolePanel } from './RolePanel.js';
 import type { RoleInfo, RunItem } from './types.js';
 import { readable } from './view.js';
@@ -28,7 +28,9 @@ export function Roles({ roles, runs, openRun, selected, select }: {
         return <tr className={'row' + (selected === role.id ? ' on' : '')} key={role.id} tabIndex={0} onClick={() => select(role.id)}
           onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(role.id); } }}>
           <td><RoleChips roles={[role]} /><div className="mono t-sub">{role.id}</div></td>
-          <td><div>{t(bindingLabel(role.binding))}</div>{value && <div className="t-sub">{value}</div>}</td>
+          <td><div>{t(bindingLabel(role.binding))}</div>
+            {role.binding.type === 'routing' ? <RoutingView binding={role.binding} />
+              : value && <div className="t-sub">{value}</div>}</td>
           {showOrca && <td>{check(role)}</td>}
           <td>{role.activeRuns.length
             ? role.activeRuns.map(id => <div key={id}>

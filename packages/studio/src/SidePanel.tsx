@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { bindingLabel, bindingValue, RoleIdChips, useUi } from './common.js';
+import { bindingLabel, bindingValue, RoleIdChips, RoutingView, useUi } from './common.js';
 import { anchorOf, FinishPop } from './Float.js';
 import type { Anchor } from './Float.js';
 import type { DFlow, HistoryEntry } from './types.js';
@@ -66,9 +66,10 @@ function NodeDetail({ flow, id, isCurrent, visits, jumpTo, actions }: {
         const value = role && bindingValue(role.binding);
         return <div key={roleId}><RoleIdChips ids={[roleId]} />
           <div className="bind">{role ? <>
-            {t(bindingLabel(role.binding))}{value && ' · ' + value}
+            {t(bindingLabel(role.binding))}{role.binding.type !== 'routing' && value && ' · ' + value}
             {!orcaOff && role.binding.type === 'orca-bot' && role.check === 'missing' &&
               <> <span className="pill st-needs-you">{t('chkMissing')}</span></>}
+            {role.binding.type === 'routing' && <RoutingView binding={role.binding} />}
           </> : t('unknownRole')}</div></div>;
       }) : '—'}</span>
       <span className="k">{t('kOwner')}</span><span>{t(node.owner ? 'ownerYes' : 'ownerNo')}</span>

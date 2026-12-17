@@ -49,7 +49,7 @@ export const packs = {
   check ID | check --file FILE
   preset list | show ID | copy SOURCE TARGET [--name NAME] | apply FILE [--layout FILE] | remove ID --yes
   preset rules ID [--file FILE]
-  role list | set ID [--name NAME] [--color COLOR] [--bind BINDING] | remove ID
+  role list | set ID [--name NAME] [--color COLOR] [--bind BINDING | --bind-file FILE] | remove ID
   cond list | add ID --name NAME | set ID [--name NAME] [--value yes|no] | remove ID
   studio [--port N] [--no-open]
 Write options: --as ACTOR, --expected-version N (0 for a new run)
@@ -135,7 +135,7 @@ Global options: --lang en|zh-CN, --json, --no-orca, --help`,
   check 标识 | check --file 文件
   preset list | show 预设 | copy 源预设 新预设 [--name 名称] | apply 文件 [--layout 排版文件] | remove 预设 --yes
   preset rules 预设 [--file 文件]
-  role list | set 岗位 [--name 名称] [--color 颜色] [--bind 绑定] | remove 岗位
+  role list | set 岗位 [--name 名称] [--color 颜色] [--bind 绑定 | --bind-file 文件] | remove 岗位
   cond list | add 标识 --name 名称 | set 标识 [--name 名称] [--value yes|no] | remove 标识
   studio [--port 端口] [--no-open]
 写命令选项：--as 执行方、--expected-version 版本（新建时为 0）

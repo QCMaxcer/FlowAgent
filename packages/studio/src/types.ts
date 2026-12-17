@@ -1,7 +1,7 @@
 /** Wire shapes of the read-only `fa studio` API. */
-import type { Binding, Flow, FlowNode, HistoryEntry as CoreHistoryEntry, Layout } from '@flowagent/core';
+import type { Binding, Flow, FlowNode, HistoryEntry as CoreHistoryEntry, Layout, RoutingRule } from '@flowagent/core';
 
-export type { Binding, Flow, FlowNode, Layout };
+export type { Binding, Flow, FlowNode, Layout, RoutingRule };
 /** Stage 4a adds `activeConditions` to a step taken while a condition rule was active. */
 export type HistoryEntry = CoreHistoryEntry & { activeConditions?: string[] };
 

@@ -67,7 +67,19 @@ export const useUi = (): Ui => useContext(UiContext)!;
 const bindingLabels = { 'orca-bot': 'bOrca', routing: 'bRouting', human: 'bHuman', none: 'bNone' } as const;
 export const bindingLabel = (binding: Binding) => bindingLabels[binding.type];
 export const bindingValue = (binding: Binding): string | undefined =>
-  binding.type === 'orca-bot' ? binding.bot : binding.type === 'routing' ? binding.text : undefined;
+  binding.type === 'orca-bot' ? binding.bot : binding.type === 'routing' ? (binding.text.trim() ? binding.text : undefined) : undefined;
+
+export function RoutingView({ binding }: { binding: Extract<Binding, { type: 'routing' }> }) {
+  const rules = binding.rules ?? [];
+  const note = binding.text.trim();
+  return <div className="rview">
+    {rules.length > 0 && <ul className="rlist">{rules.map((rule, i) => <li className="ritem" key={i}>
+      <div className="rline"><span className="rwhen">{rule.when}</span><span className="rsep"> → </span><span className="rtarget">{rule.target}</span></div>
+      {rule.note && <div className="rnote">{rule.note}</div>}
+    </li>)}</ul>}
+    {note && <div className="rtext">{binding.text}</div>}
+  </div>;
+}
 
 export function RoleChips({ roles }: { roles: readonly { id: string; name?: string; color?: string }[] }) {
   return <span className="roles">{roles.map(r =>

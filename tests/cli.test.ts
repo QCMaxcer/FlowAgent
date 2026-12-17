@@ -1,4 +1,4 @@
-import { execFile, fork } from 'node:child_process';
+import { execFile, fork, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { copyFile, readFile, readdir, rm, utimes, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -530,4 +530,89 @@ it('sets and removes roles and copies presets with a new name', async () => {
   expect((await json(['preset', 'list'])).map((f: { id: string }) => f.id)).toEqual(['copy', 'solo-agent']);
   expect((await json(['role', 'remove', 'builder'])).referencedBy).toEqual(['copy', 'solo-agent']);
   expect((await json(['check', 'copy'])).warnings).toContainEqual({ code: 'missing_role', node: 'implement', role: 'builder' });
+}, 15_000);
+
+function invokeWithStdin(args: string[], input: string, env: NodeJS.ProcessEnv = {}) {
+  return new Promise<{ code: number; stdout: string; stderr: string }>((resolve, reject) => {
+    const child = spawn(process.execPath, [cli, ...args], { env: { ...process.env, ...env }, stdio: ['pipe', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.setEncoding('utf8');
+    child.stderr.setEncoding('utf8');
+    child.stdout.on('data', chunk => { stdout += chunk; });
+    child.stderr.on('data', chunk => { stderr += chunk; });
+    child.once('error', reject);
+    child.once('close', code => resolve({ code: code ?? 1, stdout, stderr }));
+    child.stdin.end(input);
+  });
+}
+
+it('supports --bind-file (file and stdin), validates mutual exclusion, and formats structured routing in status and role list', async () => {
+  const dir = process.env.FLOWAGENT_HOME!;
+  const bindPath = join(dir, 'binding.json');
+  await writeFile(bindPath, JSON.stringify({
+    type: 'routing',
+    text: 'General fallback note',
+    rules: [
+      { when: 'Backend', target: 'Model A', note: 'run unit tests' },
+      { when: 'Bugfix', target: 'Model B' },
+    ],
+  }));
+
+  await preset('solo-agent');
+  await preset('linear');
+
+  // Mutual exclusion & empty --bind-file
+  expect((await json(['role', 'set', 'builder', '--bind', 'human', '--bind-file', bindPath], 1)).code).toBe('INVALID_ARGUMENT');
+  expect((await json(['role', 'set', 'builder', '--bind-file', ''], 1)).code).toBe('INVALID_ARGUMENT');
+
+  // File input
+  const fromFile = await json(['role', 'set', 'builder', '--name', 'Dev Worker', '--color', '#16866F', '--bind-file', bindPath]);
+  expect(fromFile.role.binding).toEqual({
+    type: 'routing',
+    text: 'General fallback note',
+    rules: [
+      { when: 'Backend', target: 'Model A', note: 'run unit tests' },
+      { when: 'Bugfix', target: 'Model B' },
+    ],
+  });
+
+  // fa role list formatting
+  const listEn = await invoke(['role', 'list', '--lang', 'en']);
+  expect(listEn.code).toBe(0);
+  expect(listEn.stdout).toContain('builder · Dev Worker · #16866F · routing\n  · Backend → Model A (run unit tests)\n  · Bugfix → Model B\n  General fallback note');
+
+  // fa status formatting (en & zh-CN)
+  const runId = await init('solo-agent', 'implement');
+  const statusEn = await invoke(['status', runId, '--lang', 'en']);
+  expect(statusEn.code).toBe(0);
+  expect(statusEn.stdout).toContain(
+    'Roles:\n  - Dev Worker (routing)\n      · Backend → Model A (run unit tests)\n      · Bugfix → Model B\n      General fallback note',
+  );
+  const statusZh = await invoke(['status', runId, '--lang', 'zh-CN']);
+  expect(statusZh.code).toBe(0);
+  expect(statusZh.stdout).toContain(
+    '岗位:\n  - Dev Worker (路由)\n      · Backend → Model A (run unit tests)\n      · Bugfix → Model B\n      General fallback note',
+  );
+
+  // No-roles status stays Roles: (none) / 岗位: （无）
+  const linearRun = await init('linear', 'intake');
+  expect((await invoke(['status', linearRun, '--lang', 'en'])).stdout).toContain('Roles: (none)');
+  expect((await invoke(['status', linearRun, '--lang', 'zh-CN'])).stdout).toContain('岗位: （无）');
+
+  // Stdin with UTF-8 BOM and multi-line plain text routing
+  const fromStdin = await invokeWithStdin(
+    ['--json', 'role', 'set', 'builder', '--bind-file', '-'],
+    '\uFEFF' + JSON.stringify({ type: 'routing', text: 'Line 1\nLine 2' }),
+  );
+  expect(fromStdin.code, fromStdin.stdout + fromStdin.stderr).toBe(0);
+  expect(JSON.parse(fromStdin.stdout).result.role.binding).toEqual({ type: 'routing', text: 'Line 1\nLine 2' });
+  expect((await invoke(['status', runId, '--lang', 'en'])).stdout).toContain(
+    'Roles:\n  - Dev Worker (routing)\n      Line 1\n      Line 2',
+  );
+
+  // Invalid JSON on stdin -> INVALID_JSON with path '-'
+  const badStdin = await invokeWithStdin(['--json', 'role', 'set', 'builder', '--bind-file', '-'], '{broken');
+  expect(badStdin.code).toBe(1);
+  expect(JSON.parse(badStdin.stdout).error).toMatchObject({ code: 'INVALID_JSON', data: { path: '-' } });
 }, 15_000);
