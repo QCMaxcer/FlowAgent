@@ -1,9 +1,10 @@
 export const schemaVersion = 1 as const;
 export type Schema = { schemaVersion: typeof schemaVersion };
 
+export type RoutingRule = { when: string; target: string; note?: string };
 export type Binding =
   | { type: 'orca-bot'; bot: string }
-  | { type: 'routing'; text: string }
+  | { type: 'routing'; text: string; rules?: RoutingRule[] }
   | { type: 'human' }
   | { type: 'none' };
 export type Role = { name: string; color: string; binding: Binding };

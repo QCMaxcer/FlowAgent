@@ -13,7 +13,18 @@
       "color": "#16866F",
       "binding": {
         "type": "routing",
-        "text": "Route to a coding agent that can implement the scoped change and run the relevant checks."
+        "text": "",
+        "rules": [
+          {
+            "when": "Feature or bugfix",
+            "target": "Primary coding agent",
+            "note": "Run the relevant build and test checks before handoff"
+          },
+          {
+            "when": "Docs or small cleanup",
+            "target": "Lightweight coding agent"
+          }
+        ]
       }
     },
     "operator": {

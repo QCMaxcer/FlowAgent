@@ -22,7 +22,7 @@ const options = {
   preset: string, entry: string, title: string, link: repeat,
   via: string, at: string, to: string, reason: string, cancel: boolean,
   move: repeat, as: string, 'expected-version': string, all: boolean, yes: boolean,
-  file: string, name: string, layout: string, color: string, bind: string, value: string,
+  file: string, name: string, layout: string, color: string, bind: string, 'bind-file': string, value: string,
   port: string, 'no-open': boolean,
 };
 
@@ -37,11 +37,34 @@ function language(value?: string): Language {
 let pack: Pack = packs[language()];
 let machine = false;
 
-function bindingText(binding: Binding): string {
+function formatBinding(binding: Binding, indent: string): { summary: string; details: string[] } {
   const label = pack.labels[binding.type];
-  if (binding.type === 'orca-bot') return label + ': ' + binding.bot;
-  if (binding.type === 'routing') return label + ': ' + binding.text;
-  return label;
+  if (binding.type === 'orca-bot') return { summary: label + ': ' + binding.bot, details: [] };
+  if (binding.type === 'routing') {
+    const rules = binding.rules ?? [];
+    if (rules.length > 0) {
+      const details = rules.map(rule =>
+        indent + '· ' + rule.when + ' → ' + rule.target + (rule.note ? ' (' + rule.note + ')' : ''));
+      if (binding.text.trim()) {
+        details.push(...binding.text.split(/\r?\n/u).map(line => indent + line));
+      }
+      return { summary: label, details };
+    }
+    if (/\r?\n/u.test(binding.text)) {
+      return { summary: label, details: binding.text.split(/\r?\n/u).map(line => indent + line) };
+    }
+    return { summary: label + ': ' + binding.text, details: [] };
+  }
+  return { summary: label, details: [] };
+}
+async function readStdinJson(): Promise<unknown> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of process.stdin) {
+    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk, 'utf8') : chunk);
+  }
+  const raw = Buffer.concat(chunks).toString('utf8');
+  try { return JSON.parse(raw.replace(/^\uFEFF/u, '')); }
+  catch { throw new FlowError('INVALID_JSON', { path: '-' }); }
 }
 function parseBinding(value: string): Binding {
   if (value === 'none' || value === 'human') return { type: value };
@@ -258,8 +281,15 @@ async function command(): Promise<Output> {
           : rules.text ? [l.cliRulesNew(rules.version), rules.text] : [l.cliRulesCleared(rules.version)]),
         ...positions.flatMap(p => [
           '', l.node + ': ' + p.title + ' (' + p.node + ')', l.page + ': ' + p.page.name + ' (' + p.page.id + ')',
-          l.roles + ': ' + (p.roles.map(r => (r.name ?? r.id) + ' (' +
-            (r.binding ? bindingText(r.binding) : l.missingRole) + ')').join(', ') || l.noResults),
+          ...(p.roles.length === 0 ? [l.roles + ': ' + l.noResults] : [
+            l.roles + ':',
+            ...p.roles.flatMap(r => {
+              const name = r.name ?? r.id;
+              if (!r.binding) return ['  - ' + name + ' (' + l.missingRole + ')'];
+              const { summary, details } = formatBinding(r.binding, '      ');
+              return ['  - ' + name + ' (' + summary + ')', ...details];
+            }),
+          ]),
           l.owner + ': ' + (p.owner ? l.yes : l.no), l.description + ':', p.description,
           ...(p.activeRules.length ? [l.activeRules + ':', ...p.activeRules.map(r => '  ' + r.name + ': ' + r.note)] : []),
           l.visits + ': ' + p.visits, l.exits + ': ' + (p.exits.map(e => e.name + ' → ' + e.targetTitle).join(', ') || l.noResults),
@@ -370,19 +400,26 @@ async function command(): Promise<Output> {
         case 'list': {
           shape(2);
           const roles = await store.readRoles();
-          const display = Object.entries(roles.roles).map(([id, r]) =>
-            [id, r.name, r.color, bindingText(r.binding)].join(' · '));
+          const display = Object.entries(roles.roles).flatMap(([id, r]) => {
+            const { summary, details } = formatBinding(r.binding, '  ');
+            return [[id, r.name, r.color, summary].join(' · '), ...details];
+          });
           return output(roles, display.join('\n') || l.noResults);
         }
         case 'set': {
-          shape(3, 'name', 'color', 'bind');
+          shape(3, 'name', 'color', 'bind', 'bind-file');
+          if (v.bind !== undefined && v['bind-file'] !== undefined) return fail({ option: '--bind-file' });
+          if (v['bind-file'] !== undefined && !v['bind-file']) return fail({ option: '--bind-file' });
           const patch: Partial<Role> = {};
           if (v.name !== undefined) patch.name = v.name;
           if (v.color !== undefined) patch.color = v.color;
           if (v.bind !== undefined) patch.binding = parseBinding(v.bind);
+          else if (v['bind-file'] !== undefined) {
+            patch.binding = (v['bind-file'] === '-' ? await readStdinJson() : await readJson(v['bind-file'])) as Binding;
+          }
           const role = await store.setRole(second!, patch);
-          const bots = patch.binding?.type === 'orca-bot'
-            ? await checkOrcaBots(orca, [{ role: second!, bot: patch.binding.bot }])
+          const bots = (v.bind !== undefined || v['bind-file'] !== undefined) && role.binding.type === 'orca-bot'
+            ? await checkOrcaBots(orca, [{ role: second!, bot: role.binding.bot }])
             : undefined;
           return output({
             id: second, role,

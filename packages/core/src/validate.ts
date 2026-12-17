@@ -1,5 +1,5 @@
 import { emptyConditions, FlowError, own, schemaVersion } from './model.js';
-import type { Binding, Condition, Conditions, Flow, FlowNode, HistoryEntry, Layout, Link, PresetRules, Role, Roles, RunMeta, State } from './model.js';
+import type { Binding, Condition, Conditions, Flow, FlowNode, HistoryEntry, Layout, Link, PresetRules, Role, Roles, RoutingRule, RunMeta, State } from './model.js';
 
 export type IssueCode =
   | 'missing_target' | 'empty_entries' | 'missing_entry' | 'duplicate_exit' | 'duplicate_target'
@@ -111,7 +111,25 @@ function parseBinding(v: unknown): Binding {
   requireData(isObj(v), 'binding');
   if (v.type === 'human' || v.type === 'none') return { type: v.type };
   if (v.type === 'orca-bot' && isString(v.bot) && v.bot.trim()) return { type: v.type, bot: v.bot };
-  if (v.type === 'routing' && isString(v.text) && v.text.trim()) return { type: v.type, text: v.text };
+  if (v.type === 'routing') {
+    requireData(optionalString(v.text), 'binding.text');
+    const text = v.text ?? '';
+    let rules: RoutingRule[] | undefined;
+    if (v.rules !== undefined) {
+      requireData(Array.isArray(v.rules), 'binding.rules');
+      const parsed = v.rules.map((rule: unknown): RoutingRule => {
+        requireData(isObj(rule) && isString(rule.when) && isString(rule.target) && optionalString(rule.note), 'binding.rules');
+        const when = rule.when.trim();
+        const target = rule.target.trim();
+        requireData(when.length > 0 && target.length > 0, 'binding.rules');
+        const note = rule.note?.trim();
+        return note ? { when, target, note } : { when, target };
+      });
+      if (parsed.length > 0) rules = parsed;
+    }
+    requireData(text.trim().length > 0 || (rules?.length ?? 0) > 0, 'binding');
+    return rules ? { type: 'routing', text, rules } : { type: 'routing', text };
+  }
   throw new FlowError('INVALID_DATA', { field: 'binding' });
 }
 export function parseRoles(value: unknown): Roles {

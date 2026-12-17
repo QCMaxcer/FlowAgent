@@ -974,5 +974,33 @@
   "delRunBodyPlain": {
     "en": "This permanently deletes the FlowAgent run and its history.",
     "zh-CN": "将永久删除该 FlowAgent 事项及其历史记录。"
+  },
+  "fRouteRules": {
+    "en": "Routing rules",
+    "zh-CN": "路由规则"
+  },
+  "phRouteWhen": {
+    "en": "When",
+    "zh-CN": "场景"
+  },
+  "phRouteTarget": {
+    "en": "Agent / model",
+    "zh-CN": "执行器 / 模型"
+  },
+  "phRouteNote": {
+    "en": "Skill or note (optional)",
+    "zh-CN": "技能或约束（选填）"
+  },
+  "addRouteRule": {
+    "en": "Add rule",
+    "zh-CN": "添加规则"
+  },
+  "fRouteNote": {
+    "en": "Notes",
+    "zh-CN": "补充说明"
+  },
+  "phRouteGeneral": {
+    "en": "Optional",
+    "zh-CN": "选填"
   }
 }

@@ -1069,3 +1069,49 @@ it.each([false, true])('retries a failed preset rollback and blocks access to st
       .toEqual({ version: 3, text: 'Restored' });
   });
 }, 15_000);
+
+it('round-trips structured routing rules via PUT and GET /api/roles and enforces non-empty routing', async () => {
+  await withStudio(async ({ call, tag }) => {
+    const etag1 = await tag('/api/roles');
+    const saved = await call('PUT', '/api/roles/builder', {
+      name: 'Builder',
+      color: '#16866F',
+      binding: {
+        type: 'routing',
+        text: 'General note',
+        rules: [
+          { when: '  Backend ', target: ' Model A ', note: ' run tests ' },
+          { when: 'Docs', target: 'Model B', note: '   ' },
+        ],
+      },
+    }, 200, etag1);
+    expect(saved.binding).toEqual({
+      type: 'routing',
+      text: 'General note',
+      rules: [
+        { when: 'Backend', target: 'Model A', note: 'run tests' },
+        { when: 'Docs', target: 'Model B' },
+      ],
+    });
+    const list1 = await call('GET', '/api/roles', undefined, 200);
+    expect(list1.find((r: { id: string }) => r.id === 'builder').binding).toEqual(saved.binding);
+
+    // Delete all rules but keep non-empty text
+    const etag2 = await tag('/api/roles');
+    const noteOnly = await call('PUT', '/api/roles/builder', {
+      name: 'Builder',
+      color: '#16866F',
+      binding: { type: 'routing', text: 'Only note left' },
+    }, 200, etag2);
+    expect(noteOnly.binding).toEqual({ type: 'routing', text: 'Only note left' });
+
+    // Reject both empty
+    const etag3 = await tag('/api/roles');
+    const rejected = await call('PUT', '/api/roles/builder', {
+      name: 'Builder',
+      color: '#16866F',
+      binding: { type: 'routing', text: '   ', rules: [] },
+    }, 422, etag3);
+    expect(rejected.error.code).toBe('INVALID_DATA');
+  });
+}, 15_000);

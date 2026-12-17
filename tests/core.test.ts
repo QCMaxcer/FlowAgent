@@ -3,7 +3,7 @@ import { syncBuiltinESMExports } from 'node:module';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import {
-  checkFlow, emptyLayout, emptyRoles, initialize, parseFlow, parseLayout, Store, transition,
+  checkFlow, emptyLayout, emptyRoles, initialize, parseFlow, parseLayout, parseRoles, Store, transition,
 } from '../packages/core/src/index.js';
 import type { Action, Flow, FlowNode, Run, WriteOptions } from '../packages/core/src/index.js';
 import { temporaryHome } from './home.js';
@@ -339,5 +339,74 @@ describe('disk store', () => {
     });
     expect(await readFile(historyPath, 'utf8')).toBe(history);
     expect(await readFile(statePath, 'utf8')).toBe(oldState);
+  });
+});
+
+describe('structured routing bindings', () => {
+  it('supports legacy text-only routing and normalizes structured rules', async () => {
+    const legacy = parseRoles({
+      schemaVersion: 1,
+      roles: {
+        builder: { name: 'Builder', color: '#16866F', binding: { type: 'routing', text: 'Legacy text' } },
+      },
+    });
+    expect(legacy.roles.builder?.binding).toEqual({ type: 'routing', text: 'Legacy text' });
+    expect('rules' in legacy.roles.builder!.binding).toBe(false);
+
+    const normalized = parseRoles({
+      schemaVersion: 1,
+      roles: {
+        builder: {
+          name: 'Builder',
+          color: '#16866F',
+          binding: {
+            type: 'routing',
+            rules: [
+              { when: '  Backend  ', target: '  Agent A  ', note: '  Run tests  ' },
+              { when: 'Docs', target: 'Agent B', note: '   ' },
+            ],
+          },
+        },
+        fallback: {
+          name: 'Fallback',
+          color: '#369',
+          binding: { type: 'routing', text: 'General note', rules: [] },
+        },
+      },
+    });
+    expect(normalized.roles.builder?.binding).toEqual({
+      type: 'routing',
+      text: '',
+      rules: [
+        { when: 'Backend', target: 'Agent A', note: 'Run tests' },
+        { when: 'Docs', target: 'Agent B' },
+      ],
+    });
+    expect(normalized.roles.fallback?.binding).toEqual({ type: 'routing', text: 'General note' });
+    expect('rules' in normalized.roles.fallback!.binding).toBe(false);
+
+    const store = new Store();
+    const saved = await store.setRole('builder', {
+      name: 'Builder',
+      color: '#16866F',
+      binding: { type: 'routing', text: '', rules: [{ when: '  API ', target: ' Worker-1 ', note: '' }] },
+    });
+    expect(saved.binding).toEqual({ type: 'routing', text: '', rules: [{ when: 'API', target: 'Worker-1' }] });
+    expect((await store.readRoles()).roles.builder).toEqual(saved);
+  });
+
+  it.each([
+    { label: 'empty text and no rules', binding: { type: 'routing', text: '   ' } },
+    { label: 'empty text and empty rules', binding: { type: 'routing', text: '', rules: [] } },
+    { label: 'non-string text', binding: { type: 'routing', text: 123, rules: [{ when: 'A', target: 'B' }] } },
+    { label: 'non-array rules', binding: { type: 'routing', text: 'ok', rules: 'bad' } },
+    { label: 'blank when', binding: { type: 'routing', text: 'ok', rules: [{ when: '  ', target: 'B' }] } },
+    { label: 'blank target', binding: { type: 'routing', text: 'ok', rules: [{ when: 'A', target: '' }] } },
+    { label: 'non-string note', binding: { type: 'routing', text: 'ok', rules: [{ when: 'A', target: 'B', note: 42 }] } },
+  ])('rejects invalid routing binding ($label)', ({ binding }) => {
+    expect(() => parseRoles({
+      schemaVersion: 1,
+      roles: { builder: { name: 'Builder', color: '#16866F', binding } },
+    })).toThrowError(expect.objectContaining({ code: 'INVALID_DATA' }));
   });
 });
